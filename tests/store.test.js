@@ -25,6 +25,8 @@ test('credit, payment and balance maths', () => {
   assert.equal(s.total, 250);
   assert.equal(s.count, 1);
   assert.equal(s.customers[0].balance, 250);
+  assert.deepEqual(s.today, { credit: 350, payment: 100, entries: 3 });
+  assert.deepEqual(s.customers[0].lastEntry, { type: 'payment', amount: 100, items: null });
 });
 
 test('advance makes balance negative and is not counted in total', () => {

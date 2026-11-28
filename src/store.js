@@ -93,15 +93,26 @@ export class Store {
     const customers = this.db.customers
       .map((c) => {
         const last = this.lastEntry(c.id);
-        return { ...c, balance: this.balance(c.id), lastEntryAt: last ? last.createdAt : null };
+        return {
+          ...c,
+          balance: this.balance(c.id),
+          lastEntryAt: last ? last.createdAt : null,
+          lastEntry: last ? { type: last.type, amount: last.amount, items: last.items } : null,
+        };
       })
       .sort((a, b) => b.balance - a.balance || a.name.localeCompare(b.name));
     const owing = customers.filter((c) => c.balance > 0);
+    // "Today" = entries since local midnight on the server.
+    const midnight = new Date();
+    midnight.setHours(0, 0, 0, 0);
+    const todays = this.db.entries.filter((e) => new Date(e.createdAt) >= midnight);
+    const sum = (type) => todays.filter((e) => e.type === type).reduce((s, e) => s + e.amount, 0);
     return {
       settings: { ...this.db.settings },
       customers,
       total: owing.reduce((s, c) => s + c.balance, 0),
       count: owing.length,
+      today: { credit: sum('credit'), payment: sum('payment'), entries: todays.length },
     };
   }
 
