@@ -1,0 +1,13 @@
+{
+  "name": "udhaar-bolo",
+  "version": "1.0.0",
+  "description": "Voice-first credit book for kirana shops",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/numbers.test.js tests/parser.test.js tests/store.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
