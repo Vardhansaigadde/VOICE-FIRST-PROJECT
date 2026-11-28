@@ -9,5 +9,8 @@
     "test": "node --test tests/numbers.test.js tests/parser.test.js tests/store.test.js"
   },
   "engines": { "node": ">=20" },
+  "author": "Gadde Vardhan Sai (https://github.com/Vardhansaigadde)",
+  "repository": { "type": "git", "url": "https://github.com/Vardhansaigadde/VOICE-FIRST-PROJECT.git" },
+  "keywords": ["voice", "hinglish", "speech-recognition", "ledger", "kirana", "web-speech-api"],
   "license": "MIT"
 }
